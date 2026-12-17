@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BNİT</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BNİT">
+<meta property="og:title" content="Beni ne kadar iyi tanıyorsun?">
+<meta property="og:description" content="Soruları cevapla, kaçını bildiğini gör.">
+<meta property="og:url" content="https://bnit-test.github.io/">
+<meta property="og:image" content="https://bnit-test.github.io/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="simge.png">
+<link rel="icon" href="simge.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Beni ne kadar iyi tanıyorsun? Kendin hakkında soruları cevapla, linki gruba at, seni ne kadar tanıdıklarını gör.">
+<meta name="theme-color" content="#cb2a62">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* Optik form: pembe baskı, kurşun kalem, sağ kenarda siyah okuma çizgileri. Tek tema (kâğıt), koyu temada da aynı kalır. */
+:root{color-scheme:light;--form:#cb2a62;--acik:#fbe3ec;--cizgi:#eeb4c9;--kagit:#fff;--kursun:#26262e;--gri:#5f5d6b;--dogru:#1b7350;
+--bas:"Barlow Semi Condensed",Bahnschrift,"DIN Alternate",sans-serif;--govde:Barlow,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--acik);color:var(--kursun);font:17px/1.45 var(--govde);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{position:relative;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--kagit);display:flex;flex-direction:column;padding-right:14px}
+#app::after{content:"";position:absolute;top:0;right:0;bottom:0;width:9px;pointer-events:none;background:repeating-linear-gradient(var(--kursun) 0 5px,transparent 5px 22px)}
+h1,h2,h3{font-family:var(--bas);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:31px}h2{font-size:22px}h1:focus{outline:none}
+p{margin:0}
+.bekle{padding:40vh 20px 0;text-align:center;color:var(--gri)}
+.gri{color:var(--gri)}.kucuk{font-size:15px}
+
+.ust{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px 6px 8px}
+.ust>span{font-family:var(--bas);font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geri{width:44px;height:44px;border:0;background:none;color:var(--form);display:grid;place-items:center;cursor:pointer;border-radius:10px;flex:none}
+.ic{flex:1;display:flex;flex-direction:column;gap:16px;padding:8px 18px 20px 20px}
+.ayak{position:sticky;bottom:0;background:var(--kagit);padding:10px 18px max(16px,env(safe-area-inset-bottom)) 20px;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+
+.kapak{background:var(--form);color:#fff;margin-right:-14px;padding:24px 34px 76px 20px;display:flex;flex-direction:column;gap:12px}
+.logo{display:flex;gap:5px;margin-bottom:10px}
+.logo i{width:34px;height:34px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--bas)}
+.logo i:last-child{background:var(--kursun);border-color:var(--kursun)}
+.kapak h1{font-size:43px;line-height:1.02;letter-spacing:-.01em}
+.kapak p{font-size:18px;max-width:26em}
+.kagit{background:var(--kagit);margin:-48px 18px 0 20px;border:2px solid var(--form);border-radius:14px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.kutular{display:flex;gap:4px;overflow:hidden}
+.kutular>i{flex:1 1 0;max-width:34px;display:flex;flex-direction:column;align-items:center;gap:4px;font-style:normal}
+.kutular b{width:100%;height:30px;border:1.5px solid var(--form);border-radius:3px;display:grid;place-items:center;font:700 18px var(--bas);margin-bottom:3px}
+.kutular u{text-decoration:none;width:19px;height:19px;border:1.3px solid var(--cizgi);border-radius:50%;display:grid;place-items:center;font:600 11px/1 var(--bas);color:var(--form);transition:background .18s,color .18s}
+.kutular u.d{background:var(--kursun);border-color:var(--kursun);color:var(--kursun)}
+
+label{font-family:var(--bas);font-weight:600;font-size:17px}
+input[type=text],textarea{width:100%;font:18px/1.35 var(--govde);color:var(--kursun);background:#fff;border:2px solid var(--cizgi);border-radius:10px;padding:12px 13px}
+textarea{resize:vertical;min-height:76px}
+
+::placeholder{color:#8b8794;opacity:1}
+.hata{color:var(--form);font-weight:600;font-size:15px}.hata:empty{display:none}
+
+button{font-family:var(--govde);color:inherit}
+.dug{min-height:54px;border:2px solid var(--form);border-radius:12px;background:var(--form);color:#fff;font:600 18px var(--govde);padding:12px 16px;cursor:pointer;width:100%;touch-action:manipulation}
+.dug.bos{background:#fff;color:var(--form)}
+.dug:active,.sik:active,.satir:active{transform:scale(.985)}
+.dug:disabled{opacity:.45;cursor:default}
+.metin{border:0;background:none;color:var(--form);font:600 16px var(--govde);min-height:44px;padding:6px 8px;cursor:pointer;border-radius:8px}
+:is(button,a,summary):focus-visible{outline:3px solid var(--kursun);outline-offset:2px}
+input:focus,textarea:focus{outline:none;border-color:var(--kursun)}
+@media(hover:hover){.dug:hover{background:#b02155;border-color:#b02155}.dug.bos:hover,.metin:hover,.geri:hover{background:var(--acik)}.sik:hover,.satir:hover{border-color:var(--form)}}
+
+.ilerle{display:flex;gap:4px;flex-wrap:nowrap}
+.ilerle i{flex:0 1 14px;aspect-ratio:1;border:1.5px solid var(--form);border-radius:50%}
+.ilerle i.d{background:var(--kursun);border-color:var(--kursun)}
+.ilerle i.s{background:var(--acik)}
+.ilerle i.y{border-color:var(--form);background:linear-gradient(45deg,transparent 43%,var(--form) 43% 57%,transparent 57%)}
+
+.siklar{display:flex;flex-direction:column;gap:10px}
+.sik{display:flex;align-items:center;gap:13px;text-align:left;min-height:60px;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:9px 14px 9px 11px;font-size:17.5px;line-height:1.3;cursor:pointer;touch-action:manipulation}
+.sik.sec{border-color:var(--kursun)}
+.yuv{position:relative;flex:none;width:36px;height:36px;border:2px solid var(--form);border-radius:50%;display:grid;place-items:center;font:700 17px var(--bas);color:var(--form);overflow:hidden}
+.yuv svg{position:absolute;inset:0;width:100%;height:100%}
+.yuv path{fill:none;stroke:var(--kursun);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1.1;visibility:hidden}
+.sec .yuv{border-color:var(--kursun)}
+.sec .yuv path{visibility:visible;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear}
+.araclar{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
+
+.satir{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:11px 14px;min-height:58px;font-size:17px;cursor:pointer}
+.satir b{display:block;font:600 18px/1.25 var(--bas)}
+.satir.sec{border-color:var(--form);background:var(--acik)}
+.liste{display:flex;flex-direction:column;gap:9px}
+.adet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.adet .satir{justify-content:center;text-align:center;min-height:46px;padding:6px}
+.kac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;font:600 17px var(--bas)}
+
+.not{border-top:1.5px solid var(--cizgi);padding-top:14px}
+.mesaj{background:var(--acik);border-radius:12px;padding:14px 15px;overflow-wrap:anywhere}
+.puan{font:700 92px/.9 var(--bas);color:var(--form);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.puan small{font-size:44px;color:var(--gri);letter-spacing:0}
+.yan{border-left:0;padding:13px 0;border-bottom:1.5px solid var(--cizgi);display:flex;flex-direction:column;gap:5px}
+.yan h3{font-size:18px;line-height:1.2}
+.yan s{color:var(--gri);text-decoration-color:#cb2a6299;text-decoration-thickness:1.5px}
+.yan .dg{font-weight:600}
+.sira{list-style:none;margin:0;padding:0}
+.sira li{border-bottom:1.5px solid var(--cizgi)}
+.sira .r{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;min-height:56px;font-size:18px}
+.sira .r>b{font:700 18px var(--bas);color:var(--form)}
+.sira .r>em{font:700 24px var(--bas);font-style:normal;font-variant-numeric:tabular-nums}
+.sira .ben{background:var(--acik);margin:0 -10px;padding:0 10px;border-radius:8px}
+.sira summary{cursor:pointer;list-style:none}.sira summary::-webkit-details-marker{display:none}
+.sira details>div{padding:0 0 14px 36px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;color:var(--kursun);background:#fff}
+dialog::backdrop{background:rgba(38,38,46,.6)}
+dialog form,dialog>div{display:flex;flex-direction:column;gap:12px}
+dialog img{display:block;width:100%;max-height:58dvh;object-fit:contain;border:1.5px solid var(--cizgi);border-radius:8px}
+.sikgir{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:8px;font:700 17px var(--bas);color:var(--form)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tost{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--kursun);color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;max-width:calc(100vw - 40px);width:max-content;text-align:center;z-index:9}
+#tost:empty{display:none}
+@media(min-width:520px){#app{min-height:min(100dvh,900px)}body{padding:0}}
+@media(max-width:350px){.kapak h1{font-size:36px}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tost" role="status"></div>
+<noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
+<script>
+{
+const SITE = "BNİT", TASLAK = false;
+const PAKETLER = [{"ad":"Arkadaşlık","sorular":[["K01","Hesap geldi, masada altı kişi var. Ne yaparsın?","Hesap geldi, masada altı kişi var. Ne yapar?",["Ben ödüyorum, sonra bakarız","Kişi başı bölelim, uzamasın","Ben sadece çorba içtim","Tam o sırada tuvaletteyim"]],["K02","Saat 19.00'da buluşulacak. 19.00'da neredesin?","Saat 19.00'da buluşulacak. 19.00'da nerede?",["Mekândayım, masayı bile seçtim","Gerçekten yoldayım","\"Yoldayım\" yazdım, duştayım","Buluşma bugün müydü?"]],["K03","Tatil planında görevin ne?","Tatil planında görevi ne?",["Excel'i açan benim","Fikir veririm, iş yapmam","\"Bana uyar\" derim","Son gün iptal ederim"]],["K04","Grupta 147 okunmamış mesaj var. Ne yaparsın?","Grupta 147 okunmamış mesaj var. Ne yapar?",["Baştan sona okurum","Son üç mesaja bakar, konuyu kaparım","\"Özet geçin\" yazarım","Grup zaten sessizde"]],["K05","Arkadaşın ayrıldı, gece seni aradı. İlk cümlen ne?","Arkadaşı ayrıldı, gece onu aradı. İlk cümlesi ne?",["\"Konum at, geliyorum\"","\"Ben zaten sevmemiştim\"","\"Baştan anlat, hiçbir şey atlama\"","\"Sabah konuşsak olur mu?\""]],["K06","Uzun yolda arabadaki rolün ne?","Uzun yolda arabadaki rolü ne?",["Şoför; direksiyonu kimseye vermem","DJ; şarkıma dokunmayın","Erzak sorumlusu; çekirdek bende","Yolcu; ilk virajda uyurum"]],["K07","Sana bir sır verildi. Ne kadar dayanırsın?","Ona bir sır verildi. Ne kadar dayanır?",["Mezara kadar","Bir kişiye söylerim, o sayılmaz","\"Bir şey biliyorum ama söyleyemem\" derim","Ertesi güne unuturum zaten"]],["K08","Oyun gecesinde kaybediyorsun. Ne yaparsın?","Oyun gecesinde kaybediyor. Ne yapar?",["Kuralları baştan okuturum","\"Bir el daha\" derim, sabaha kadar","Güler geçerim, oyun bu","\"Oyun saçmaymış zaten\" derim"]],["K09","Telefonun çalıyor, arayan yakın arkadaşın. Ne yaparsın?","Telefonu çalıyor, arayan yakın arkadaşı. Ne yapar?",["İlk çalışta açarım","Susmasını bekler, \"Ne oldu?\" yazarım","Açarım, bir saat kapatmam","Üç gün sonra \"Aramışsın\" derim"]],["K10","Arkadaşın saçını kötü kestirmiş, \"Nasıl olmuş?\" diyor. Ne dersin?","Arkadaşı saçını kötü kestirmiş, \"Nasıl olmuş?\" diyor. Ne der?",["\"Kim yaptı bunu sana?\"","\"Çok yakışmış\", gözümü kaçırarak","\"Uzar, merak etme\"","Gülmekten cevap veremem"]],["K11","Grup fotoğrafı çekiliyor. Sen neredesin?","Grup fotoğrafı çekiliyor. O nerede?",["Telefonu tutan benim","En önde, iyi açımı bilirim","Arkada, yarım yüzle","Kadrajda yokum, sevmem"]],["K12","Ortama yeni biri geldi. Ne yaparsın?","Ortama yeni biri geldi. Ne yapar?",["On dakikada hayat hikâyesini öğrenirim","Bir süre uzaktan izlerim","Espriyle girerim, ya tutar ya tutmaz","Adını sorar, hemen unuturum"]],["K13","Cuma akşamı planı iptal oldu. Ne hissedersin?","Cuma akşamı planı iptal oldu. Ne hisseder?",["Sevinç; pijama zaten üstümde","Hüsran; bir haftadır bekliyordum","Hiçbir şey; beş dakikada yeni plan yaparım","Rahatlama; iptal eden zaten benim"]],["K14","Arkadaşın taşınıyor, yardım istedi. Ne yaparsın?","Arkadaşı taşınıyor, yardım istedi. Ne yapar?",["Sabah ilk ben kapıdayım","Gelirim ama koliye değil, sohbete","O gün belim ağrır","Nakliyeci numarası atarım"]],["K15","Borç verdin, üstünden iki ay geçti. Ne yaparsın?","Borç verdi, üstünden iki ay geçti. Ne yapar?",["Açıkça isterim, ne var bunda","Lafı dolandırır, anlamasını beklerim","İsteyemem, içime atarım","Verdiğimi unutmuşumdur"]],["K16","Kafede sipariş sırası sende. Ne olur?","Kafede sipariş sırası onda. Ne olur?",["Her zamankini söylerim, menüye bakmam","Menüyü roman gibi okurum","\"Sen ne aldın? Bana da ondan\" derim","Siparişim gelir, yan tabağa göz dikerim"]],["K17","Senin hakkında en çok hangi hikâye anlatılır?","Onun hakkında en çok hangi hikâye anlatılır?",["Bir şeyi kaybettiğim","Yanlış kişiye yazdığım","Olmadık yerde uyuyakaldığım","Birine kafa tuttuğum"]],["K18","Herkes aynı diziyi öneriyor. Ne yaparsın?","Herkes aynı diziyi öneriyor. Ne yapar?",["İki gecede bitiririm","\"İzleyeceğim\" derim, izlemem","Herkes izliyorsa inadına izlemem","İzler, finali ağzımdan kaçırırım"]],["K19","İki arkadaşın küstü. Ne yaparsın?","İki arkadaşı küstü. Ne yapar?",["Aynı masaya oturtur, çözdürürüm","İkisini de dinler, karışmam","Haklıyı bulur, tarafımı seçerim","Küstüklerini en son ben duyarım"]],["K20","Arkadaşlarınla ıssız adaya düştün. Rolün ne?","Arkadaşlarıyla ıssız adaya düştü. Rolü ne?",["Barınağı kuran","Şarkı söyleyip moral veren","\"Ben demiştim\" diyen","İkinci gün yenilen"]],["K21","Grupta anket var: \"Cumartesi mi, pazar mı?\" Ne yaparsın?","Grupta anket var: \"Cumartesi mi, pazar mı?\" Ne yapar?",["İkisine de oy veririm","Oy vermem, sonuca kızarım","Anketi açan benim","Üçüncü bir gün öneririm"]],["K22","Arkadaşında yemektesin, saat 01.00. Ne yapıyorsun?","Arkadaşında yemekte, saat 01.00. Ne yapıyor?",["Kapıda vedalaşıyorum, kırk dakikadır","Koltukta uyuyorum","Bir çay daha koyduruyorum","Evdeyim; 22.00'de kaçtım"]],["K23","Arkadaşın yeni sevgilisini tanıştırdı. Ne yaparsın?","Arkadaşı yeni sevgilisini tanıştırdı. Ne yapar?",["Sorguya çekerim, bir lamba eksik","Arkadaşımın rezil anılarını anlatırım","Çok sever, onun tarafına geçerim","Kibar davranır, yorumumu gruba saklarım"]],["K24","Arkadaşının sana iyilik borcu var. Ne istersin?","Ona bir iyilik borcun var. Ne ister?",["Sabah 06.00'da havaalanına bırakılmak","Güzel bir yemek","Hiçbir şey; ama arada hatırlatırım","Saklarım, büyük bir gün için"]]]},{"ad":"Ev ve gönül","sorular":[["E01","Biriyle tartıştın, ortalık sessiz. Ne yaparsın?","Biriyle tartıştı, ortalık sessiz. Ne yapar?",["Beş dakikada ben konuşurum","\"Çay koydum, ister misin?\" derim","İlk adımı karşıdan beklerim","Neden tartıştığımızı unuturum"]],["E02","\"Neyin var?\" diye sordular. Ne dersin?","\"Neyin var?\" diye sordular. Ne der?",["\"Hiçbir şeyim yok\" derim. Var","Madde madde anlatırım","\"Belli olmuyor mu?\"","\"Açım\""]],["E03","\"Akşam ne yiyelim?\" diye sordular. Ne dersin?","\"Akşam ne yiyelim?\" diye sordular. Ne der?",["\"Fark etmez\" der, her öneriye hayır derim","Net söylerim, konu kapanır","\"Sen ne istersen\" derim, ciddiyim","Soru gelmeden siparişi vermişimdir"]],["E04","Film seçilecek, kumanda sende. Ne olur?","Film seçilecek, kumanda onda. Ne olur?",["Kırk dakika ararım, film başlamaz","İlk beğendiğimi açarım","Kumandayı devreder, seçileni beğenmem","Açarım, onuncu dakikada uyurum"]],["E05","Sevdiğin birinin doğum günü yaklaşıyor. Nasıl hazırlanırsın?","Sevdiği birinin doğum günü yaklaşıyor. Nasıl hazırlanır?",["Bir ay önceden planlarım","Son gün çiçekçiye koşarım","Dayanamaz, hediyeyi erken veririm","Ne zamandı?"]],["E06","Özür dilemen gerekiyor. Nasıl dilersin?","Özür dilemesi gerekiyor. Nasıl diler?",["Açıkça, \"Haksızdım\" derim","\"Özür dilerim ama...\" diye başlarım","Gönül alırım, o kelimeyi söylemem","Ben haksız çıkmam ki"]],["E07","Uyurken nasılsın?","Uyurken nasıl?",["Yorganın tamamı benim","Kütük gibi, kıpırdamam","Konuşurum, sabah hatırlamam","Tek çıtırtıya uyanırım"]],["E08","Kıskandın. Nereden anlaşılır?","Kıskandı. Nereden anlaşılır?",["Açıkça söylerim","Çok sakin bir sesle \"Kim o?\" derim","Susar, gizlice profiline bakarım","Anlaşılmaz; ben de sonradan anlarım"]],["E09","Sana sürpriz parti hazırlandı. Tepkin ne?","Ona sürpriz parti hazırlandı. Tepkisi ne?",["Ağlarım","Çoktan anladım, rol yapıyorum","\"Söyleseydiniz giyinirdim\" derim","Kaçacak kapı ararım"]],["E10","Hastasın, ateşin 37,5. Nasıl birine dönüşürsün?","Hasta, ateşi 37,5. Nasıl birine dönüşür?",["Vasiyetini söyleyen","\"Hasta değilim\" deyip işe giden","Çorba, battaniye, ilgi isteyen","Kimseyi yanına yaklaştırmayan"]],["E11","Sevgini en çok nasıl gösterirsin?","Sevgisini en çok nasıl gösterir?",["Söylerim, günde beş kere","Yemek yapar, karnını doyururum","\"Varınca yaz\" derim","Takılırım; uğraşıyorsam seviyorum"]],["E12","Mağazaya \"bakıp çıkmak\" için girdin. Ne yaparsın?","Mağazaya \"bakıp çıkmak\" için girdi. Ne yapar?",["Gerçekten bakıp çıkarım","Üç poşetle çıkarım","Kapının yanındaki koltuğa otururum","Dener, almaz, ertesi gün pişman olurum"]],["E13","Arabayla yolu kaybettin. Ne yaparsın?","Arabayla yolu kaybetti. Ne yapar?",["Navigasyonu suçlarım","Durur, birine sorarım","\"Kaybolmadık, manzaralı yol\" derim","Gerilir, müziği kısarım"]],["E14","Telefonundaki fotoğraflarda en çok ne var?","Onun telefonundaki fotoğraflarda en çok ne var?",["Kendim, her açıdan","Yemek ve manzara","Neden aldığımı bilmediğim ekran görüntüleri","Aynı kareden on yedi tane"]],["E15","Hangi ev işinden kaçarsın?","Hangi ev işinden kaçar?",["Bulaşık","Ütü","Çöpü çıkarmak","Çamaşırı yerine koymak"]],["E16","İlk buluşmada aklından ne geçer?","İlk buluşmada onun aklından ne geçer?",["\"Bu iş tamam\"","\"Dişimde bir şey var mı?\"","\"Hesabı kim ödeyecek?\"","\"Herhalde arkadaş kalırız\""]],["E17","Hafta sonunu sen planlayacaksın. Ne çıkar?","Hafta sonunu o planlayacak. Ne çıkar?",["Saat saat program","\"Bakarız\"","Pijamayla iki gün","Bir de bakmışız bütün arkadaşlar gelmiş"]],["E18","Arkadaşın saçını kestirdi. Ne zaman fark edersin?","Arkadaşı saçını kestirdi. Ne zaman fark eder?",["Kapıdan girer girmez","\"Fark ettin mi?\" sorusunda, terleyerek","Üç gün sonra, fotoğrafta","Hemen; ama \"Bir şey mi değişti?\" derim"]],["E19","\"Ben aç değilim\" dedin, masaya patates geldi. Ne yaparsın?","\"Ben aç değilim\" dedi, masaya patates geldi. Ne yapar?",["Bir tane alırım, sonra yarısını","Sözümde dururum","Pes eder, kendime de söylerim","Tabağa bakıp iç çekerim"]],["E20","Eski bir tartışma açıldı. Ne hatırlarsın?","Eski bir tartışma açıldı. Ne hatırlar?",["Her şeyi; günü, saati, kıyafeti","Yalnız haklı olduğum kısmı","Hiçbir şeyi, temiz sayfa","Hatırlarım ama \"Boş ver\" derim"]],["E21","Banyoda sıra sende. Ne olur?","Banyoda sıra onda. Ne olur?",["Beş dakikada çıkarım","Konser veririm","Sıcak suyu bitiririm","Telefonla girer, kaybolurum"]],["E22","Mobilya kurulacak. Görevin ne?","Mobilya kurulacak. Görevi ne?",["Kılavuzu okuyup yöneten","Kılavuza bakmadan başlayan","Vidaları tutup moral veren","Artan parçaları saklayan"]],["E23","Telefondan en çok hangi mesajı atarsın?","Telefondan en çok hangi mesajı atar?",["\"Ne yapıyorsun?\"","\"Gelirken ekmek al\"","Komik videolar, üst üste","Yazmam, ararım"]],["E24","Dolapta son dilim pasta kaldı. Ne yaparsın?","Dolapta son dilim pasta kaldı. Ne yapar?",["Yer, kanıtı yok ederim","İkiye bölerim","Dokunmam, başkasına saklarım","\"Yiyor musun?\" der, cevabı beklemem"]]]},{"ad":"Aile","sorular":[["A01","Bayram ziyareti, üçüncü ev. Ne durumdasın?","Bayram ziyareti, üçüncü ev. Ne durumda?",["Üçüncü tabak baklavadayım","Gizlice saate bakıyorum","Çocuklarla yerde oynuyorum","Büyüklerle memleketi kurtarıyorum"]],["A02","Misafirlikte yemeği beğenmedin. Ne yaparsın?","Misafirlikte yemeği beğenmedi. Ne yapar?",["Tabağı bitirir, tarifini isterim","\"Gelmeden yemiştim\" derim","Yanımdakinin tabağına aktarırım","Söylerim, dost acı söyler"]],["A03","Aile grubunda en çok ne paylaşırsın?","Aile grubunda en çok ne paylaşır?",["Çiçekli günaydın mesajı","Yemek, kedi, çocuk fotoğrafı","\"Aman dikkat\" notuyla haber","Hiçbir şey; yalnız kalp atarım"]],["A04","Çocukken bir şey kırdın. Ne yapardın?","Çocukken bir şey kırdı. Ne yapardı?",["Hemen itiraf ederdim","Yapıştırır, kırık yanı duvara çevirirdim","Suçu başka çocuğa atardım","Ağlayarak olay yerinden kaçardım"]],["A05","Evden aradılar: \"Yemek yedin mi?\" Ne dersin?","Evden aradılar: \"Yemek yedin mi?\" Ne der?",["Menüyü tek tek sayarım","\"Yedim\" derim, yememişimdir","\"Siz ne pişirdiniz? Geliyorum\"","\"Sonra ararım\" derim, ağzım dolu"]],["A06","Kalabalık sofrada senin yerin neresi?","Kalabalık sofrada onun yeri neresi?",["Tencereye en yakın sandalye","Mutfakla sofra arası, oturamam","Çocuk masası, hâlâ","Köşe; ilk kalkan benim"]],["A07","Evde bir alet bozuldu. Ne yaparsın?","Evde bir alet bozuldu. Ne yapar?",["Söküp takarım, iki parça artar","Videosunu izler, yine ustayı ararım","Bir tane vururum, çalışır","Bozuk hâline alışırım"]],["A08","Akrabalar özel hayatını sordu. Ne yaparsın?","Akrabalar özel hayatını sordu. Ne yapar?",["\"Kısmet\" der, baklavaya uzanırım","Aynı soruyu onlara sorarım","Ayrıntılı rapor veririm","Mutfağa yardıma kaçarım"]],["A09","Sabahın ilk yarım saatinde nasıl birisin?","Sabahın ilk yarım saatinde nasıl biri?",["Şarkı söyleyen","Yanına yaklaşılmayan","Alarmı beş kere erteleyen","Herkesten önce kalkıp çayı koyan"]],["A10","Aile evinden tek bir şey alabilirsin. Neyi alırsın?","Aile evinden tek bir şey alabilir. Neyi alır?",["Eski fotoğraf albümünü","Tarif defterini","Vitrindeki dokunulmaz takımı","Çocukluk odamdan bir oyuncağı"]],["A11","Çocukken en çok neden azar işitirdin?","Çocukken en çok neden azar işitirdi?",["Eve geç gelmekten","Dağınık odadan","Çok konuşmaktan","Yemek seçmekten"]],["A12","Aile tatili, sabah 08.00. Neredesin?","Aile tatili, sabah 08.00. Nerede?",["Şezlonga havlu seriyorum","Kahvaltıda, ikinci tabaktayım","Yatakta, öğlene kadar yokum","Kapıda, \"Hadi geç kaldık\" diyorum"]],["A13","Büyüdükçe kime benzedin?","Büyüdükçe kime benzedi?",["Anneme; aynı cümleleri kuruyorum","Babama; aynı koltukta uyukluyorum","Dedeme, nineme; eski kafalıyım","Kimseye; hastanede karışmışım"]],["A14","Misafir geliyor, mutfak sende. Ne pişer?","Misafir geliyor, mutfak onda. Ne pişer?",["Beş çeşit, artanı da paketlerim","Makarna, özel sosumla","Sipariş; tabağa koyunca belli olmaz","Mangal; işi bahçeye taşırım"]],["A15","Ailede birinin telefonu bozuldu. Ne yaparsın?","Ailede birinin telefonu bozuldu. Ne yapar?",["Uzaktan çözerim, destek hattı benim","\"Kapat aç\" der, beklerim","Bozulan zaten benimkidir","Mesajı görür, akşama kadar kaybolurum"]],["A16","Okey, tavla, kâğıt: ailece oyunda nasılsın?","Okey, tavla, kâğıt: ailece oyunda nasıl?",["Taş sayarım, kimseyi affetmem","Kaybedince masayı dağıtırım","Çocuklara bilerek yenilirim","Oynamam, çayları tazelerim"]],["A17","Eve girdin. İlk işin ne?","Eve girdi. İlk işi ne?",["Buzdolabını açmak","Eşofmanı giymek","\"Ben geldim!\" diye bağırmak","Koltuğa yığılmak"]],["A18","Dolabında on yıllık bir kazak var. Ne yaparsın?","Dolabında on yıllık bir kazak var. Ne yapar?",["Saklarım, bir gün moda olur","Verir, yer açarım","Hâlâ giyiyorum","Hatırasını anlatır, geri koyarım"]],["A19","Aile içinde tartışma çıktı. Rolün ne?","Aile içinde tartışma çıktı. Rolü ne?",["Arabulucu","Kıvılcımı atan","Hakem; iki tarafa da puan veririm","Sessizce odasına çekilen"]],["A20","Aile düğünündesin. Seni nerede buluruz?","Aile düğününde. Onu nerede buluruz?",["Halayın başında","Masada, ikinci porsiyonda","Dışarıda, hava alırken","Köşede, kim kimin nesi öğrenirken"]],["A21","Evde büyük temizlik var. Neredesin?","Evde büyük temizlik var. Nerede?",["Süpürgenin başında, komutan benim","Eski fotoğrafları buldum, dalmışım","Markete gittim, hâlâ dönmedim","Koltukta; ayaklarımı kaldırıyorum"]],["A22","Aile fotoğraflarında nasıl çıkarsın?","Aile fotoğraflarında nasıl çıkar?",["Gözüm kapalı","Aynı pozda, yirmi yıldır","Kadraja koşarken, bulanık","Vesikalık gibi ciddi"]],["A23","Yola çıkarken sana en çok ne söylenir?","Yola çıkarken ona en çok ne söylenir?",["\"Yavaş git\"","\"Montunu aldın mı?\"","\"Varınca ara\"","\"Yine ne unuttun?\""]],["A24","Ailede en çok hangi konuda sana danışılır?","Ailede en çok hangi konuda ona danışılır?",["Para, fatura, resmî işler","Gönül işleri","Ne pişirsek, nereye gitsek","Danışılmaz; ben yine söylerim"]]]},{"ad":"İş","sorular":[["I01","Pazartesi, saat 09.00. Ne durumdasın?","Pazartesi, saat 09.00. Ne durumda?",["Listem hazır, başladım bile","Bedenim geldi, ben yoldayım","Hafta sonunu anlatıyorum","Cumaya kaç gün var, sayıyorum"]],["I02","Toplantı bir saati geçti. Ne yapıyorsun?","Toplantı bir saati geçti. Ne yapıyor?",["Not alıyorum, gerçekten","Kafa sallıyor, akşam yemeğini düşünüyorum","\"Toparlarsak...\" diyorum","Uzatan zaten benim"]],["I03","Öğle yemeğinde rolün ne?","Öğle yemeğinde rolü ne?",["11.30'da \"Ne yiyoruz?\" diyen","Evden yemek getiren","Herkesi hep aynı yere götüren","Masasında yiyip çalışan"]],["I04","Önemli bir e-posta yazdın. Göndermeden ne yaparsın?","Önemli bir e-posta yazdı. Göndermeden ne yapar?",["Dört kere okurum","Hiçbir şey; eki unuttuğumu sonra görürüm","Birine okuturum","Gece bekletir, sabah gönderirim"]],["I05","Çalışma masan nasıl?","Çalışma masası nasıl?",["Cetvelle dizilmiş gibi","Dağınık ama ben bulurum","Atıştırmalık deposu","Üç bardak, biri geçen haftadan"]],["I06","İşte bir hata yaptın. Ne yaparsın?","İşte bir hata yaptı. Ne yapar?",["Hemen söyler, düzeltirim","Kimse görmeden düzeltirim","Gece üçte hâlâ düşünürüm","\"Sistem yapmış\" derim"]],["I07","Saat 18.00 oldu. Neredesin?","Saat 18.00 oldu. Nerede?",["Kapıda, çantam 17.55'te hazırdı","Masada; bir saattir \"Çıkıyorum\" diyorum","İşin başında, akşam verimli olurum","Koridorda, biriyle lafa daldım"]],["I08","Müdür \"Müsait misin?\" yazdı. İlk düşüncen ne?","Müdür \"Müsait misin?\" yazdı. İlk düşüncesi ne?",["\"Kovuldum\"","\"Zam geliyor\"","\"Yeni iş geliyor\"","\"Görmemiş olayım\""]],["I09","Teslim yarın. Bugün ne durumdasın?","Teslim yarın. Bugün ne durumda?",["Geçen hafta bitirdim","Gece bitecek, söz","Bitti ama hâlâ düzeltiyorum","Hangi teslim?"]],["I10","İş yerinde pasta kesiliyor. Ne yaparsın?","İş yerinde pasta kesiliyor. Ne yapar?",["Duyuru bitmeden mutfaktayım","\"Rejimdeyim\" der, iki dilim yerim","Bıçağı alır, ben keserim","Masama getirilmesini beklerim"]],["I11","Ortak bir işte sen hangisisin?","Ortak bir işte o hangisi?",["Listeyi yapıp herkesi takip eden","Sessizce yarısını bitiren","Fikri bulup uygulamayı bırakan","Çıkıp sunumu yapan"]],["I12","Tatildesin, iş telefonun çaldı. Ne yaparsın?","Tatilde, iş telefonu çaldı. Ne yapar?",["Açar, hemen çözerim","Açmam, \"Yazın\" derim","Telefon otelde, ben denizdeyim","Açarım, bütün tatil söylenirim"]],["I13","İş yerinde yakıtın ne?","İş yerinde yakıtı ne?",["Çay; bardak saymam","Kahve; içmeden konuşmam","Çikolata; çekmecede stok var","Dedikodu"]],["I14","Biri kendi işini sana yıkıyor. Ne yaparsın?","Biri kendi işini ona yıkıyor. Ne yapar?",["\"Hayır\" derim, biter","Yapar, evde söylenirim","Yapar, karşılığını isterim","Çaktırmadan başkasına devrederim"]],["I15","Şirket yemeğinde müzik başladı. Ne yaparsın?","Şirket yemeğinde müzik başladı. Ne yapar?",["Pisti açan benim","İki şarkı dayanır, sonra katılırım","Oynayanların videosunu çekerim","Montumu alır, sessizce kaybolurum"]],["I16","Herkesin önünde övüldün. Ne yaparsın?","Herkesin önünde övüldü. Ne yapar?",["\"Ekip işi\" derim","Kızarır, konuyu değiştiririm","\"Bir daha söyler misiniz?\" derim","Orada susar, evde üç kere anlatırım"]],["I17","İşe yeni biri başladı. Ne yaparsın?","İşe yeni biri başladı. Ne yapar?",["Yanına oturur, her şeyi anlatırım","Önce kim kimdir, onu anlatırım","Bir hafta uzaktan gözlerim","Üç ay sonra hâlâ adını soramam"]],["I18","Bu işi yapmasan ne yapardın?","Bu işi yapmasa ne yapardı?",["Sahilde küçük bir kafe açardım","Köye yerleşir, domates ekerdim","Sahneye çıkardım","Yine bunu yapardım"]],["I19","Şu an bilgisayarında kaç sekme açık?","Onun bilgisayarında şu an kaç sekme açık?",["Üç; fazlası dikkatimi dağıtır","Kırk; hepsi lazım","Bilmiyorum, başlıklar görünmüyor","İki; biri iş, biri alışveriş"]],["I20","İşte sinirlendin. Nereden anlaşılır?","İşte sinirlendi. Nereden anlaşılır?",["Klavyeye sert vurmamdan","Aşırı kibar olmamdan","Yüzümden; saklayamam","Birden yürüyüşe çıkmamdan"]],["I21","Görüntülü toplantıdasın. Ne olur?","Görüntülü toplantıda. Ne olur?",["\"Sesin kapalı\" denilen ben olurum","Üstüm gömlek, altım pijama","Arkamdan biri ya da bir kedi geçer","Beş dakika erken girer, beklerim"]],["I22","Saat 15.00, uyku bastırdı. Ne yaparsın?","Saat 15.00, uyku bastırdı. Ne yapar?",["Bir çay daha içerim","Masa masa gezerim","Gözüm açık uyurum","Bana uyku gelmez, en verimli saatim"]],["I23","Yazıcıya kâğıt sıkıştı. Ne yaparsın?","Yazıcıya kâğıt sıkıştı. Ne yapar?",["Kapağı açar, ameliyata girerim","Kimse görmeden uzaklaşırım","Çıktıyı başka yazıcıya gönderirim","Yazıcıyla konuşurum, bazen bağırarak"]],["I24","Maaş yattı. İlk ne yaparsın?","Maaş yattı. İlk ne yapar?",["Faturaları öder, rahatlarım","Ne zamandır istediğim şeyi alırım","Kenara koyar, dokunmam","Hesaba bakarım; gitmiş bile"]]]},{"ad":"Gündelik","sorular":[["G01","Mesajı gördün, cevap yazmadın. Neden?","Mesajı gördü, cevap yazmadı. Neden?",["Kafamda cevapladım, yazdım sandım","Uzun cevap ister, akşama bıraktım","Bilerek. Biraz beklesin","Öyle bir şey olmaz, anında yazarım"]],["G02","Gece 02.00, uyku yok. Seni ne tutuyor?","Gece 02.00, uyku yok. Onu ne tutuyor?",["Son bir video, sonra yatacağım","Buzdolabının içi","On yıl önce söylediğim bir laf","Hiçbir şey, 23.00'te sızmışımdır"]],["G03","Büyük ikramiye sana çıktı. İlk ne yaparsın?","Büyük ikramiye ona çıktı. İlk ne yapar?",["Kimseye söylemem","Yakınlarımın borcunu kapatırım","Ertesi sabah istifa ederim","Biletin yerini hatırlamaya çalışırım"]],["G04","Şarjın yüzde sekiz. Ne yaparsın?","Şarjı yüzde sekiz. Ne yapar?",["Powerbank hep yanımda","Garsondan şarj aleti isterim","Kapanırsa kapanır, kafa dinlerim","Ben yüzde kırkın altını görmem"]],["G05","Üç günlük tatile çıkıyorsun. Bavulun nasıl?","Üç günlük tatile çıkıyor. Bavulu nasıl?",["Sırt çantası, iki tişört","On kombin, ne olur ne olmaz","Listeyle, bir hafta önce hazırlandı","Yola çıkmadan on dakika önce doldu"]],["G06","Hangi süper gücü seçersin?","Hangi süper gücü seçer?",["Görünmezlik; her yere girerim","Işınlanma; trafik biter","Akıl okuma; kim ne diyor bileyim","Zamanı durdurma; biraz daha uyurum"]],["G07","Lokantada yanlış yemek geldi. Ne yaparsın?","Lokantada yanlış yemek geldi. Ne yapar?",["Yerim, olsun","Kibarca değiştirtirim","Yerim, yol boyu söylenirim","Gelen daha güzelse susarım"]],["G08","Odada kocaman bir örümcek var. Ne yaparsın?","Odada kocaman bir örümcek var. Ne yapar?",["Bardakla alır, dışarı bırakırım","Terliği kaparım","Odayı ona bırakırım","Adını koyar, birlikte yaşarım"]],["G09","Asansörde bir yabancıylasın. Ne yaparsın?","Asansörde bir yabancıyla. Ne yapar?",["Havadan sudan konu açarım","Telefona bakar gibi yaparım","Kat numaralarını izlerim","Altıncı katta dost olmuşuzdur"]],["G10","Ocakta spor salonuna yazıldın. Şubatta durum ne?","Ocakta spor salonuna yazıldı. Şubatta durumu ne?",["Hiç aksatmadım","İki kere gittim, ödemeye devam","Yalnız saunasına gidiyorum","Antrenörle arkadaş oldum, spor yok"]],["G11","Sepetine bir şey attın. Ne zaman alırsın?","Sepetine bir şey attı. Ne zaman alır?",["Hemen; yarın kapıda olsun","Elli yorum okuyunca","İndirime girince, sekiz aydır bekliyor","Almam; sepete atmak yetiyor"]],["G12","Filmde köpek kayboldu. Ne yaparsın?","Filmde köpek kayboldu. Ne yapar?",["Hüngür hüngür ağlarım","\"Gözüme toz kaçtı\" derim","Sonunu internetten okurum","Sakinim; film bu"]],["G13","Karaokede mikrofon sana geldi. Ne yaparsın?","Karaokede mikrofon ona geldi. Ne yapar?",["Damar söyler, masayı dağıtırım","Herkesin bildiği şarkıyı seçerim","Rap dener, yarısını yutarım","Mikrofonu yanımdakine veririm"]],["G14","Pazar kahvaltısında vazgeçilmezin ne?","Pazar kahvaltısında vazgeçilmezi ne?",["Menemen","Börek, poğaça, hamur ne varsa","Peynir, zeytin, bol çay","Kahvaltı mı? Öğlen kalktım"]],["G15","Zaman makinesinde tek hakkın var. Nereye gidersin?","Zaman makinesinde tek hakkı var. Nereye gider?",["Çocukluğuma, bir günlüğüne","Elli yıl sonrasına","Düne; bir lafımı geri almaya","Arsaların ucuz olduğu yıllara"]],["G16","Yeni bir cihaz aldın. Kılavuzu ne yaparsın?","Yeni bir cihaz aldı. Kılavuzu ne yapar?",["Okurum, altını da çizerim","Kutuyla birlikte atarım","Cihaz bozulunca ararım","Saklarım; çekmecede otuz tane var"]],["G17","Yolda ünlü birini gördün. Ne yaparsın?","Yolda ünlü birini gördü. Ne yapar?",["Yanına gider, fotoğraf isterim","Görmemiş gibi yapar, herkese yazarım","Uzaktan bakar, emin olamam","Tanımam, yanımdaki söyler"]],["G18","Trafikte biri önüne kırdı. Ne yaparsın?","Trafikte biri önüne kırdı. Ne yapar?",["\"Geç kardeşim, geç\" derim","Buraya yazılamayacak şeyler söylerim","Kornayla cevap veririm","Fark etmem, şarkı söylüyorum"]],["G19","Doğum gününde ne istersin?","Doğum gününde ne ister?",["Herkes gelsin, büyük kutlama olsun","İki üç kişiyle sakin bir yemek","Kimse hatırlamasın","\"Bir şey istemem\" derim, inanmayın"]],["G20","Hayatın film olsa türü ne olur?","Onun hayatı film olsa türü ne olur?",["Komedi; gülmekten çekilemez","Dram; müzikleri ağır","Aksiyon; bir günüm boş geçmez","Belgesel; sakin sakin anlatılır"]],["G21","Kahve falına bakıldı. Ne kadar inanırsın?","Kahve falına bakıldı. Ne kadar inanır?",["İyi çıkarsa inanırım","Kelimesi kelimesine","Hiç; ama bir daha baktırırım","Falı bakan benim, uyduruyorum"]],["G22","Evden çıktın. Yine neyi unuttun?","Evden çıktı. Yine neyi unuttu?",["Anahtarı","Telefonu","Ocağı kapatıp kapatmadığımı","Hiçbir şeyi; üç kere kontrol ettim"]],["G23","Yağmura yakalandın. Ne yaparsın?","Yağmura yakalandı. Ne yapar?",["Koşarım","Yürürüm, ıslanan ıslanmış","Bir kafeye girer, dinmesini beklerim","Şemsiyemi açarım, çantamda hep var"]],["G24","Bomboş bir günün var. Ne yaparsın?","Bomboş bir günü var. Ne yapar?",["Uyur, uyanır, yine uyurum","Birikmiş bütün işleri bitiririm","Yola çıkar, bir yere giderim","Ne yapsam derken akşam olur"]]]}];
+const AYAR = {"proje":"bnit-test","anahtar":"AIzaSyB-gRa9QMRFbtXgAsqGmZyvlUDap2dNkRM"};
+// Ada gelen ekler: Deniz'i / Deniz'in, Bilo'yu / Bilo'nun, Ayşe'yi / Ayşe'nin.
+// Son hecesi kalın yazılıp ince okunan adlar listede: Kemal'i, Hilal'i.
+const INCE = /(?:^|\s)(?:bilal|kemal|cemal|celal|hilal|nihal|zuhal|meral|iclal|ikbal|visal|resul)$/;
+function ek(ad, tur) {
+  const k = ad.trim().toLocaleLowerCase("tr").replace(/â/g, "a").replace(/î/g, "i").replace(/û/g, "u");
+  const son = k.at(-1) || "";
+  if (!/[a-zçğıöşü]/.test(son)) return null; // emoji, rakam: ek yazılmaz
+  const unlu = k.match(/[aeıioöuü]/g)?.at(-1);
+  if (!unlu) return null;
+  let u = { a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" }[unlu];
+  if (INCE.test(k)) u = unlu === "u" ? "ü" : "i";
+  const acik = /[aeıioöuü]/.test(son);
+  return ad.trim() + "'" + (tur === "i" ? (acik ? "y" : "") + u : (acik ? "n" : "") + u + "n");
+}
+const baslik = ad => ek(ad, "i") ? ek(ad, "i") + " ne kadar iyi tanıyorsun?" : ad.trim() + ": onu ne kadar iyi tanıyorsun?";
+const nin = ad => ek(ad, "in") || ad.trim();
+
+const unvan = (d, n) => {
+  const y = d / n;
+  return y < .25 ? "Numaran kayıtlı, o kadar" : y < .45 ? "Düğünden düğüne" : y < .65 ? "Halı saha arkadaşı" : y < .87 ? "Sırdaş" : "Annesinden iyi biliyorsun";
+};
+
+// Bu cihazda saklananlar (ad, yarım test, kimlik). İki sürüm de kullanır.
+const BELLEK = {};
+const oku = (k, d) => {
+  try { const v = localStorage.getItem("at-" + k); if (v != null) return JSON.parse(v); } catch {}
+  return k in BELLEK ? JSON.parse(BELLEK[k]) : d;
+};
+const yaz = (k, v) => {
+  BELLEK[k] = JSON.stringify(v);
+  try { localStorage.setItem("at-" + k, BELLEK[k]); } catch {}
+};
+const kimlik = () => [...crypto.getRandomValues(new Uint8Array(10))].map(x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+
+// Yayındaki veri katmanı: Firestore REST + anonim kimlik. Ekranların gördüğü arayüz depo.js ile aynıdır.
+// testler/{id}: ad, soru (JSON), adet, sahip        herkes tek tek okur, kimse listeleyemez
+//   gizli/anahtar: c (doğru şıklar)                 sahibi ve testi çözmüş olan okur
+//   gizli/yonetim: k (yönetim linkinin gizli kodu)  kimse okuyamaz, yalnız kural karşılaştırır
+//   sonuclar/{uid}: ad, tahmin                      cihaz başına bir kayıt; puan anahtardan hesaplanır, yazılmaz
+//   sahipler/{uid}: k                               yönetim linkini açan cihaz
+const KOK = `https://firestore.googleapis.com/v1/projects/${AYAR.proje}/databases/(default)/documents`;
+const belge = yol => `projects/${AYAR.proje}/databases/(default)/documents/testler/${yol}`;
+const metinD = v => ({ stringValue: v }), sayiD = v => ({ integerValue: String(v) }), listeD = v => ({ arrayValue: { values: v.map(sayiD) } });
+const listeOku = f => (f?.arrayValue?.values || []).map(v => Number(v.integerValue));
+
+async function iste(url, secenek) {
+  const r = await fetch(url, { ...secenek, signal: AbortSignal.timeout(15000) });
+  const g = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(g.error?.message || "HTTP " + r.status), { kod: r.status, durum: g.error?.status });
+  return g;
+}
+
+let oturum = null, oturumSozu = null;
+const kimim = () => oturum && oturum.biter > Date.now() ? oturum : oturumSozu ||= oturumAc().finally(() => oturumSozu = null);
+async function oturumAc() {
+  const eski = oku("kim", null);
+  if (eski) {
+    try {
+      const g = await iste(`https://securetoken.googleapis.com/v1/token?key=${AYAR.anahtar}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: eski.yenile }) });
+      yaz("kim", { uid: g.user_id, yenile: g.refresh_token });
+      return oturum = { uid: g.user_id, jeton: g.id_token, biter: Date.now() + g.expires_in * 1000 - 60000 };
+    } catch (e) { if (e.kod !== 400) throw e; } // kimlik geçersizse yenisi açılır, bağlantı hatasında açılmaz
+  }
+  const g = await iste(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${AYAR.anahtar}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
+  yaz("kim", { uid: g.localId, yenile: g.refreshToken });
+  return oturum = { uid: g.localId, jeton: g.idToken, biter: Date.now() + g.expiresIn * 1000 - 60000 };
+}
+const baslikla = async () => ({ Authorization: "Bearer " + (await kimim()).jeton, "Content-Type": "application/json" });
+const al = async (yol, acik) => iste(KOK + "/testler/" + yol, acik ? {} : { headers: await baslikla() });
+const isle = async writes => iste(KOK + ":commit", { method: "POST", headers: await baslikla(), body: JSON.stringify({ writes }) });
+const yeni = (yol, fields) => ({ update: { name: belge(yol), fields }, currentDocument: { exists: false } });
+const varmis = e => e.kod === 409 || e.durum === "ALREADY_EXISTS" || e.durum === "FAILED_PRECONDITION";
+
+const inen = new Map(); // indirilen testler: her soruda yeniden indirilmez
+const DEPO = {
+  async testYaz(test, anahtar) {
+    const id = kimlik(), k = kimlik() + kimlik(), { uid } = await kimim();
+    await isle([
+      yeni(id, { ad: metinD(test.ad), soru: metinD(JSON.stringify(test.soru)), adet: sayiD(test.soru.length), sahip: metinD(uid) }),
+      yeni(id + "/gizli/anahtar", { c: listeD(anahtar) }),
+      yeni(id + "/gizli/yonetim", { k: metinD(k) }),
+    ]);
+    yaz("gizli", { ...oku("gizli", {}), [id]: k });
+    return id;
+  },
+  async testAl(id) {
+    if (!/^[a-z2-9]{10}$/.test(id)) return null;
+    if (inen.has(id)) return inen.get(id);
+    try {
+      const f = (await al(id, true)).fields, soru = JSON.parse(f.soru.stringValue);
+      if (!soru.every(q => typeof q.sen === "string" && typeof q.o === "string" && Array.isArray(q.s) && q.s.length > 1)) return null;
+      const t = { id, ad: f.ad.stringValue, soru };
+      inen.set(id, t);
+      return t;
+    } catch (e) { if (e.kod === 404) return null; throw e; }
+  },
+  async anahtarAl(id) { return listeOku((await al(id + "/gizli/anahtar")).fields.c); },
+  async sonucYaz(id, ad, tahmin) {
+    try { await isle([yeni(`${id}/sonuclar/${(await kimim()).uid}`, { ad: metinD(ad), tahmin: listeD(tahmin) })]); }
+    catch (e) { if (!varmis(e)) throw e; } // bu cihaz daha önce çözmüş: ilk sonucu gösterilir
+    return (await this.sonuclar(id)).find(s => s.id === oturum.uid);
+  },
+  async sonuclar(id) {
+    const anahtar = await this.anahtarAl(id), r = [];
+    let sayfa = "";
+    do {
+      const g = await al(`${id}/sonuclar?pageSize=300${sayfa && "&pageToken=" + encodeURIComponent(sayfa)}`);
+      for (const d of g.documents || []) {
+        const tahmin = listeOku(d.fields.tahmin);
+        r.push({ id: d.name.split("/").at(-1), ad: d.fields.ad.stringValue, tahmin, dogru: anahtar.filter((c, i) => c === tahmin[i]).length, zaman: Date.parse(d.createTime) });
+      }
+      sayfa = g.nextPageToken || "";
+    } while (sayfa);
+    return r.sort((a, b) => b.dogru - a.dogru || a.zaman - b.zaman);
+  },
+  async sahiplen(id, k) {
+    try { await isle([yeni(`${id}/sahipler/${(await kimim()).uid}`, { k: metinD(k) })]); }
+    catch (e) { if (!varmis(e)) throw e; }
+    yaz("gizli", { ...oku("gizli", {}), [id]: k });
+  },
+  async testSil(id) {
+    const sil = yol => ({ delete: belge(yol) }), r = await this.sonuclar(id);
+    for (let i = 0; i < r.length; i += 100) await isle(r.slice(i, i + 100).map(s => sil(`${id}/sonuclar/${s.id}`)));
+    await isle([sil(`${id}/sahipler/${oturum.uid}`), sil(id + "/gizli/anahtar"), sil(id + "/gizli/yonetim"), sil(id)]);
+    inen.delete(id);
+  },
+};
+
+// Ekranlar ve akış. PAKETLER, DEPO, ek.js bu dosyadan önce yüklenir.
+// TASLAK yap.mjs'den gelir. Taslakta WhatsApp kapalı, test yeniden çözülebilir; yayında tersi.
+const app = document.getElementById("app"), tostEl = document.getElementById("tost");
+
+const h = (t, p, ...k) => {
+  const e = document.createElement(t);
+  for (const [a, v] of Object.entries(p || {})) {
+    if (v == null || v === false) continue;
+    if (a.startsWith("on")) e.addEventListener(a.slice(2), v);
+    else e.setAttribute(a, v === true ? "" : v);
+  }
+  e.append(...k.flat().filter(x => x != null && x !== false));
+  return e;
+};
+const svg = kod => { const t = document.createElement("template"); t.innerHTML = kod; return t.content.firstChild; };
+const dug = (yazi, on, sinif = "") => h("button", { type: "button", class: "dug " + sinif, onclick: on }, yazi);
+const metin = (yazi, on) => h("button", { type: "button", class: "metin", onclick: on }, yazi);
+let tostZ;
+const tost = t => { tostEl.textContent = t; clearTimeout(tostZ); tostZ = setTimeout(() => tostEl.textContent = "", 2600); };
+
+/* ---------- Yol: #yap-soru-3, #t-KOD-soru-2, #benim-KOD ---------- */
+let yol = "", derin = history.state?.d || 0;
+const adres = () => { try { return decodeURIComponent(location.hash.replace(/^#\/?/, "")); } catch { return ""; } };
+function git(y, yerine) {
+  try {
+    if (yerine) history.replaceState({ d: derin }, "", "#" + y);
+    else { history.pushState({ d: derin + 1 }, "", "#" + y); derin++; }
+  } catch { derin = 0; }
+  goster(y);
+}
+const geri = ust => derin > 0 ? history.back() : git(ust, true);
+addEventListener("popstate", e => { derin = e.state?.d || 0; if (adres() !== yol) goster(adres()); });
+// Sorular geçmişte tek kayıt tutar (git(..., true)): tarayıcının 50 kayıtlık sınırı dolmaz, test bitince geri tuşu boşa basmaz.
+
+let sira = 0;
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && /^benim-|-sira$/.test(yol) && !document.querySelector("dialog,details[open]")) goster(yol);
+});
+async function goster(y) {
+  yol = y;
+  const no = ++sira;
+  document.querySelectorAll("dialog").forEach(d => d.remove());
+  const [a, b, c, d] = y.split("-");
+  const bekle = setTimeout(() => no === sira && app.replaceChildren(h("p", { class: "bekle", role: "status" }, "Açılıyor...")), 500);
+  let icerik;
+  try {
+    if (a === "yap") icerik = ekYap(b, +c);
+    else if (a === "t" && b) icerik = await ekTest(b, c, +d);
+    else if (a === "benim" && b) icerik = await ekBenim(b);
+    else if (a === "y" && b && c) icerik = await ekSahiplen(b, c);
+    else icerik = ekAna();
+  } catch (hata) {
+    console.error(hata);
+    icerik = [ust("", SITE), h("div", { class: "ic" }, h("h1", {}, "Bu sayfa açılamadı"), h("p", {}, "Bağlantını kontrol edip yeniden dene."), dug("Yeniden dene", () => goster(y)))];
+  }
+  clearTimeout(bekle);
+  if (no !== sira || !icerik) return; // bu arada başka ekrana geçildi
+  app.replaceChildren(...icerik.filter(Boolean));
+  scrollTo(0, 0);
+  const bas = app.querySelector("h1");
+  if (bas) { bas.tabIndex = -1; if (no > 1) bas.focus({ preventScroll: true }); document.title = y ? bas.textContent : SITE; }
+}
+// dogrudan: geçmişe bakmadan o ekrana döner
+const ust = (nereye, yazi, dogrudan) => h("header", { class: "ust" },
+  h("button", { type: "button", class: "geri", "aria-label": "Geri", onclick: () => dogrudan ? git(nereye, true) : geri(nereye) }, svg('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>')),
+  h("span", {}, yazi));
+
+function pencere(...icerik) {
+  const d = h("dialog", {}, ...icerik);
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d);
+  d.showModal();
+  return d;
+}
+
+/* ---------- Ortak parçalar ---------- */
+const ilerle = (n, i, dolu) => h("div", { class: "ilerle", role: "img", "aria-label": `Soru ${i + 1}, toplam ${n}` },
+  Array.from({ length: n }, (_, j) => h("i", { class: dolu(j) ? "d" : j === i ? "s" : "" })));
+const yuv = j => h("span", { class: "yuv", "aria-hidden": "true" }, "ABCD"[j], svg('<svg viewBox="0 0 36 36"><path pathLength="1" d="M4 12L25 4 5 20 32 10 5 28 33 18 11 33 32 26"/></svg>'));
+function siklar(s, secili, sec) {
+  const kutu = h("div", { class: "siklar" }, s.map((x, j) => h("button", {
+    type: "button", class: "sik" + (secili === j ? " sec" : ""), "aria-pressed": String(secili === j),
+    onclick: () => {
+      [...kutu.children].forEach((b, n) => { b.classList.toggle("sec", n === j); b.setAttribute("aria-pressed", String(n === j)); });
+      sec(j);
+    } }, yuv(j), h("span", {}, x))));
+  return kutu;
+}
+// Seçimden sonra karalama görünsün diye kısa bekler; bu arada ekran değiştiyse bir şey yapmaz.
+let ilerZ;
+const birazdan = f => { const y = yol; clearTimeout(ilerZ); ilerZ = setTimeout(() => yol === y && f(), 420); };
+
+// Ad, optik formun şıkları gibi: dört yuvarlak, sonuncusu karalanmış.
+const logo = () => h("div", { class: "logo", role: "img", "aria-label": SITE + ", beni ne kadar iyi tanıyorsun" }, [...SITE].map(x => h("i", {}, x)));
+
+/* ---------- 1. Ana sayfa ---------- */
+const HARF = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+function kodla(kutu, ad) {
+  const harfler = [...ad.toLocaleUpperCase("tr")].slice(0, 10);
+  while (harfler.length < 8) harfler.push("");
+  kutu.replaceChildren(...harfler.map(x => {
+    const i = HARF.indexOf(x), b = x && i >= 0 ? Math.min(Math.floor(i / 5) * 5, 24) : 0;
+    return h("i", {}, h("b", {}, x), [...HARF.slice(b, b + 5)].map(y => h("u", { class: x && y === x ? "d" : "" }, y)));
+  }));
+}
+function ekAna() {
+  const yarim = oku("yarim", null), testler = oku("benim", []).filter(b => b.id);
+  const cevapli = yarim?.soru.filter(s => s.c != null).length || 0;
+  let adet = yarim?.adet || 10;
+  const ad = h("input", { id: "ad", type: "text", maxlength: 20, autocomplete: "off", enterkeyhint: "go", placeholder: "Arkadaşların seni nasıl çağırır?", "aria-describedby": "adhata" });
+  ad.value = oku("ad", "");
+  const hata = h("p", { class: "hata", id: "adhata", role: "alert" }), kutu = h("div", { class: "kutular", "aria-hidden": "true" });
+  kodla(kutu, ad.value);
+  ad.addEventListener("input", () => { kodla(kutu, ad.value); hata.textContent = ""; yaz("ad", ad.value); });
+  const basla = e => {
+    e.preventDefault();
+    if (!ad.value.trim()) { hata.textContent = "Önce adını yaz."; ad.focus(); return; }
+    const y = { soru: [], gecen: [], ...yarim, ad: ad.value.trim(), adet };
+    y.soru = y.soru.slice(0, adet);
+    while (y.soru.length < adet) y.soru.push(yeniSoru(y));
+    yaz("yarim", y);
+    const bos = y.soru.findIndex(s => s.c == null);
+    git(bos < 0 ? "yap-kontrol" : "yap-soru-" + (bos + 1));
+  };
+  const sayi = h("div", { class: "adet", role: "group", "aria-labelledby": "kac" }, [10, 15, 20].map(a => h("button", { type: "button", class: "satir" + (a === adet ? " sec" : ""), "aria-pressed": String(a === adet),
+    onclick: () => { adet = a; [...sayi.children].forEach(b => { const x = b.textContent === String(a); b.classList.toggle("sec", x); b.setAttribute("aria-pressed", String(x)); }); } }, h("b", {}, String(a)))));
+  return [
+    h("section", { class: "kapak" }, logo(), h("h1", {}, "Seni gerçekten tanıyorlar mı?"), h("p", {}, "Soruları cevapla, linki gruba at, kim kaç doğru yapmış gör.")),
+    h("form", { class: "kagit", onsubmit: basla }, h("label", { for: "ad" }, "Adın ya da lakabın"), ad, hata, kutu,
+      h("div", { class: "kac" }, h("span", { id: "kac" }, "Kaç soru?"), sayi),
+      h("button", { class: "dug" }, cevapli ? `Devam et (${cevapli}/${yarim.soru.length})` : "Testimi yap"),
+      cevapli > 0 && metin("Baştan başla", () => { yaz("yarim", null); goster(""); tost("Cevaplar silindi, yeniden başlayabilirsin."); })),
+    h("div", { class: "ic", style: "padding-top:22px" },
+      testler.length > 0 && h("div", { class: "liste" }, h("h2", {}, "Testlerin"), testler.map(t => h("button", { type: "button", class: "satir", onclick: () => git("benim-" + t.id) },
+        h("span", {}, h("b", {}, nin(t.ad) + " testi"), `${t.adet} soru`)))),
+      h("p", { class: "gri kucuk" }, TASLAK ? "Deneme sürümü: yazdığın her şey bu telefonda kalır, kimseye gitmez." : "Üyelik yok. Yalnız yazdığın ad ve cevaplar saklanır. Testini istediğin an silebilirsin.")),
+  ];
+}
+
+/* ---------- 2-4. Testi hazırlama ---------- */
+const karistir = d => { for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
+function yeniSoru(y) { // tek havuz: testte en az geçen konudan, daha önce gösterilmemiş bir soru
+  for (;;) {
+    const gecen = new Set(y.gecen), kac = p => y.soru.filter(q => q?.k && p.sorular.some(x => x[0] === q.k)).length;
+    const aday = karistir(PAKETLER.map(p => ({ n: kac(p), bos: p.sorular.filter(q => !gecen.has(q[0])) })).filter(p => p.bos.length)).sort((a, b) => a.n - b.n)[0];
+    if (!aday) { y.gecen = y.soru.map(q => q?.k).filter(Boolean); continue; } // havuz bitti: testtekiler dışında baştan
+    const [k, sen, o, s] = karistir(aday.bos)[0];
+    y.gecen.push(k);
+    return { k, sen, o, s, c: null };
+  }
+}
+function ekYap(adim, n) {
+  const y = oku("yarim", null);
+  if (!y?.soru.length) { git("", true); return null; }
+  const kaydet = () => yaz("yarim", y);
+  if (adim === "kontrol") return ekKontrol(y);
+  return ekSoru(y, Math.min(Math.max(n || 1, 1), y.soru.length) - 1, kaydet);
+}
+function ekSoru(y, i, kaydet) {
+  const q = y.soru[i], n = y.soru.length;
+  const ileri = () => { const bos = y.soru.findIndex(s => s.c == null); git(bos < 0 ? "yap-kontrol" : "yap-soru-" + ((i + 1 < n && y.soru[i + 1].c == null ? i + 1 : bos) + 1), true); };
+  return [ust(i ? "yap-soru-" + i : "", `Soru ${i + 1}/${n}`, true), h("div", { class: "ic" },
+    ilerle(n, i, j => y.soru[j].c != null),
+    h("h1", {}, q.sen),
+    siklar(q.s, q.c, j => { q.c = j; kaydet(); birazdan(ileri); })),
+  h("div", { class: "ayak" }, h("div", { class: "araclar" },
+    metin("Başka soru", () => { y.soru[i] = null; y.soru[i] = yeniSoru(y); kaydet(); goster(yol); }),
+    metin("Düzenle", () => duzenle(y, i, kaydet, q)),
+    metin("Kendim yazayım", () => duzenle(y, i, kaydet, null))))];
+}
+function duzenle(y, i, kaydet, q) {
+  const soru = h("textarea", { id: "dsoru", maxlength: 90, rows: 2, placeholder: `Örnek: ${nin(y.ad)} en sevdiği yemek ne?` });
+  soru.value = q ? q.o : "";
+  const s = [0, 1, 2, 3].map(j => { const e = h("input", { type: "text", id: "dsik" + j, maxlength: 60, autocomplete: "off", "aria-label": "ABCD"[j] + " şıkkı", placeholder: j > 1 ? "İsteğe bağlı" : "" }); e.value = q?.s[j] || ""; return e; });
+  const hata = h("p", { class: "hata", role: "alert" });
+  const d = pencere(h("form", { onsubmit: e => {
+    e.preventDefault();
+    const m = soru.value.trim(), yeni = s.map(x => x.value.trim()).filter(Boolean);
+    if (!m) { hata.textContent = "Soruyu yaz."; soru.focus(); return; }
+    if (yeni.length < 2) { hata.textContent = "En az iki şık yaz."; s[yeni.length].focus(); return; }
+    if (new Set(yeni.map(x => x.toLocaleLowerCase("tr"))).size < yeni.length) { hata.textContent = "İki şık aynı olmasın."; return; }
+    const ayniSoru = q && m === q.o, ayniSik = q && yeni.join("\n") === q.s.join("\n");
+    y.soru[i] = { k: q?.k, sen: ayniSoru ? q.sen : m, o: m, s: yeni, c: ayniSik ? q.c : null };
+    kaydet(); d.close(); goster(yol);
+  } }, h("h2", {}, q ? "Soruyu düzenle" : "Kendi sorunu yaz"),
+    h("label", { for: "dsoru" }, "Soru, arkadaşının göreceği hâliyle"), soru,
+    h("span", { class: "gri kucuk" }, "Şıklar senin ağzından. Doğru cevabını kaydettikten sonra seçersin."),
+    s.map((e, j) => h("div", { class: "sikgir" }, "ABCD"[j], e)), hata,
+    h("div", { class: "iki" }, dug("Vazgeç", () => d.close(), "bos"), h("button", { class: "dug" }, "Kaydet"))));
+  (q ? s[0] : soru).focus();
+}
+function ekKontrol(y) {
+  const bos = y.soru.findIndex(s => s.c == null);
+  if (bos >= 0) { git("yap-soru-" + (bos + 1), true); return null; }
+  const olustur = dug("Testi oluştur", async () => {
+    olustur.disabled = true;
+    try {
+      const id = await DEPO.testYaz({ ad: y.ad, soru: y.soru.map(({ sen, o, s }) => ({ sen, o, s })) }, y.soru.map(s => s.c));
+      yaz("benim", [{ id, ad: y.ad, adet: y.soru.length }, ...oku("benim", [])]);
+      yaz("yarim", null);
+      git("benim-" + id, true);
+    } catch (e) { console.error(e); olustur.disabled = false; tost("Kaydedilemedi, yeniden dene."); }
+  });
+  return [ust("yap-soru-" + y.soru.length, "Son bakış", true), h("div", { class: "ic" },
+    h("h1", {}, "Cevapların bunlar"), h("p", { class: "gri" }, "Değiştirmek için üstüne dokun. Link oluşunca sorular değişmez."),
+    h("div", { class: "liste" }, y.soru.map((q, i) => h("button", { type: "button", class: "satir", onclick: () => git("yap-soru-" + (i + 1), true) }, h("span", {}, h("b", {}, q.sen), q.s[q.c]))))),
+  h("div", { class: "ayak" }, olustur)];
+}
+
+/* ---------- Hazırlayanın sayfası: paylaşma ve sonuçlar ---------- */
+const link = id => location.href.split("#")[0] + "#t-" + id;
+const kopyala = async (t, ok) => { try { await navigator.clipboard.writeText(t); tost(ok); } catch { tost("Kopyalanamadı. Metne basılı tutup kopyala."); } };
+const enZor = (test, r, anahtar) => {
+  if (r.length < 2) return null;
+  const y = anahtar.map((c, i) => r.filter(s => s.tahmin[i] !== c).length), m = Math.max(...y);
+  return m ? { q: test.soru[y.indexOf(m)], m, c: anahtar[y.indexOf(m)] } : null;
+};
+async function ekBenim(id) {
+  const sahip = oku("benim", []).some(b => b.id === id), t = await DEPO.testAl(id);
+  if (!t) return ekYok();
+  if (!sahip) { git("t-" + id, true); return null; }
+  const [r, anahtar] = await Promise.all([DEPO.sonuclar(id), DEPO.anahtarAl(id)]), n = t.soru.length, zor = enZor(t, r, anahtar);
+  const mesaj = `${baslik(t.ad)} ${n} soru, ${n > 10 ? "iki dakika" : "bir dakika"}.`;
+  const sil = () => { const d = pencere(h("div", {}, h("h2", {}, "Test silinsin mi?"), h("p", {}, "Sonuçlar da silinir, link açılmaz. Geri alınamaz."),
+    h("div", { class: "iki" }, dug("Vazgeç", () => d.close(), "bos"), dug("Sil", async () => { await DEPO.testSil(id); yaz("benim", oku("benim", []).filter(b => b.id !== id)); git("", true); tost("Test silindi."); })))); };
+  return [ust("", nin(t.ad) + " testi"), h("div", { class: "ic" },
+    h("h1", {}, r.length ? `${r.length} kişi çözdü` : "Testin hazır"),
+    !r.length && h("p", {}, "Gruba at; çözenler burada sıralanır."),
+    h("div", { class: "mesaj" }, mesaj),
+    TASLAK ? dug("Arkadaş gözünden dene", () => { yeniden(id); git("t-" + id); }) : dug("WhatsApp'ta paylaş", () => { location.href = "https://wa.me/?text=" + encodeURIComponent(mesaj + "\n" + link(id)); }),
+    TASLAK ? h("p", { class: "gri kucuk" }, "Deneme sürümünde link başka telefonda açılmaz. WhatsApp düğmesi yayında burada olacak.") : dug("Linki kopyala", () => kopyala(mesaj + "\n" + link(id), "Kopyalandı"), "bos"),
+    r.length > 0 && h("div", {}, h("h2", {}, "Sıralama"), h("p", { class: "gri kucuk" }, "Kime dokunursan onun yanıldıkları açılır."),
+      h("ol", { class: "sira" }, r.map((s, i) => h("li", {}, h("details", {}, h("summary", { class: "r" }, h("b", {}, String(i + 1)), h("span", {}, s.ad), h("em", {}, `${s.dogru}/${n}`)), h("div", {}, yanlislar(t, s, anahtar, true))))))),
+    zor && h("div", { class: "mesaj" }, h("b", {}, "Seni en az bildikleri yer: "), `${zor.q.o} ${zor.m} kişi yanıldı.`),
+    !TASLAK && oku("gizli", {})[id] && h("div", { class: "not" }, h("h2", {}, "Yönetim linkin"),
+      h("p", { class: "gri kucuk" }, "Telefon değişirse ya da tarayıcın temizlenirse sonuçlarına bununla dönersin. Kendine gönder, gruba atma."),
+      metin("Yönetim linkini kopyala", () => kopyala(location.href.split("#")[0] + `#y-${id}-${oku("gizli", {})[id]}`, "Kopyalandı. Kendine gönder."))),
+    h("div", { class: "not" }, metin("Testi sil", sil)))];
+}
+const yanlislar = (t, s, anahtar, sahip) => {
+  const y = t.soru.map((q, i) => ({ q, i })).filter(({ i }) => s.tahmin[i] !== anahtar[i]);
+  return y.length ? y.map(({ q, i }) => h("div", { class: "yan" }, h("h3", {}, sahip ? q.sen : q.o), h("s", {}, q.s[s.tahmin[i]]), h("span", { class: "dg" }, q.s[anahtar[i]]))) : [h("p", {}, "Hiç yanılmadı.")];
+};
+
+async function ekSahiplen(id, k) {
+  const t = await DEPO.testAl(id);
+  if (!t) return ekYok();
+  try { await DEPO.sahiplen(id, k); } catch (e) {
+    if (e.kod !== 403) throw e;
+    return [ust("", SITE), h("div", { class: "ic" }, h("h1", {}, "Bu yönetim linki geçmiyor"), h("p", {}, "Eksik kopyalanmış olabilir. Linkin tamamını yeniden aç."))];
+  }
+  yaz("benim", [{ id, ad: t.ad, adet: t.soru.length }, ...oku("benim", []).filter(b => b.id !== id)]);
+  git("benim-" + id, true);
+  return null;
+}
+
+/* ---------- 5-8. Arkadaşın ekranları ---------- */
+const ekYok = () => [ust("", SITE), h("div", { class: "ic" }, h("h1", {}, "Bu test bulunamadı"), h("p", {}, "Silinmiş ya da link eksik kopyalanmış olabilir."), dug("Kendi testimi yapayım", () => git("")))];
+const yeniden = id => { const c = oku("cozum", {}); delete c[id]; yaz("cozum", c); };
+async function ekTest(id, adim, n) {
+  const t = await DEPO.testAl(id);
+  if (!t) return ekYok();
+  if (!TASLAK && !adim && oku("benim", []).some(b => b.id === id)) { git("benim-" + id, true); return null; }
+  const hep = oku("cozum", {}), c = hep[id] || { ad: "", tahmin: [] };
+  const kaydet = () => { const g = oku("cozum", {}); g[id] = c; yaz("cozum", g); };
+  if (c.sonuc) return adim === "sira" ? ekSira(t, c) : adim === "sonuc" ? ekSonuc(t, c) : (git(`t-${id}-sonuc`, true), null);
+  if (adim === "soru" && c.ad) return ekTahmin(t, c, Math.min(Math.max(n || 1, 1), t.soru.length) - 1, kaydet);
+  if (adim) { git("t-" + id, true); return null; }
+  const ad = h("input", { id: "cozen", type: "text", maxlength: 20, autocomplete: "off", enterkeyhint: "go", placeholder: "Adın ya da lakabın", "aria-describedby": "chata" });
+  ad.value = c.ad;
+  const hata = h("p", { class: "hata", id: "chata", role: "alert" });
+  return [h("section", { class: "kapak" }, logo(), h("h1", {}, baslik(t.ad)), h("p", {}, `${t.soru.length} soru. Onun yerine cevapla, kaçını bildiğini gör.`)),
+    h("form", { class: "kagit", onsubmit: e => {
+      e.preventDefault();
+      if (!ad.value.trim()) { hata.textContent = "Adını yaz ki kimin çözdüğü belli olsun."; ad.focus(); return; }
+      const bos = t.soru.findIndex((_, j) => c.tahmin[j] == null);
+      c.ad = ad.value.trim(); kaydet(); git(`t-${id}-soru-${bos < 0 ? t.soru.length : bos + 1}`);
+    } }, h("label", { for: "cozen" }, "Sen kimsin?"), ad, hata, h("button", { class: "dug" }, c.tahmin.some(x => x != null) ? "Kaldığın yerden devam et" : "Başla")),
+    h("div", { class: "ic", style: "padding-top:22px" }, h("p", { class: "gri" }, "Bir kez çözebilirsin. Cevapların bitince puanın ve sıralama açılır."))];
+}
+function ekTahmin(t, c, i, kaydet) {
+  const q = t.soru[i], n = t.soru.length, ayak = h("div", { class: "ayak" });
+  const bitir = dug("Sonucumu göster", async () => {
+    bitir.disabled = true;
+    try {
+      c.sonuc = await DEPO.sonucYaz(t.id, c.ad, c.tahmin); kaydet();
+      git(`t-${t.id}-sonuc`, true);
+    } catch (e) { console.error(e); bitir.disabled = false; tost("Gönderilemedi, yeniden dene."); }
+  });
+  const tamam = () => Array.from({ length: n }, (_, j) => c.tahmin[j]).every(x => x != null);
+  if (tamam()) ayak.append(bitir);
+  return [ust(i ? `t-${t.id}-soru-${i}` : "t-" + t.id, `${t.ad}, soru ${i + 1}/${n}`, true), h("div", { class: "ic" },
+    ilerle(n, i, j => c.tahmin[j] != null),
+    h("h1", {}, q.o),
+    siklar(q.s, c.tahmin[i], j => {
+      c.tahmin[i] = j; kaydet();
+      if (tamam()) { if (!bitir.isConnected) ayak.append(bitir); }
+      const bos = Array.from({ length: n }, (_, k) => c.tahmin[k]).findIndex(x => x == null);
+      if (bos >= 0) birazdan(() => git(`t-${t.id}-soru-${(i + 1 < n && c.tahmin[i + 1] == null ? i + 1 : bos) + 1}`, true));
+    })), ayak];
+}
+async function ekSonuc(t, c) {
+  const anahtar = await DEPO.anahtarAl(t.id), s = c.sonuc, n = t.soru.length, dogru = j => s.tahmin[j] === anahtar[j];
+  return [ust("", `${nin(t.ad)} testi`, true), h("div", { class: "ic" },
+    h("div", { class: "puan", "aria-label": `${n} soruda ${s.dogru} doğru` }, String(s.dogru), h("small", {}, "/" + n)),
+    h("h1", {}, unvan(s.dogru, n)),
+    h("div", { class: "ilerle", "aria-hidden": "true" }, t.soru.map((_, j) => h("i", { class: dogru(j) ? "d" : "y" }))),
+    s.dogru < n ? h("div", {}, h("h2", {}, "Yanıldıkların"), h("p", { class: "gri kucuk" }, `Üstü çizili olan senin cevabın, altındaki ${nin(t.ad)} cevabı.`), yanlislar(t, s, anahtar)) : h("p", {}, "Hiç yanılmadın.")),
+  h("div", { class: "ayak" }, dug("Sıralamaya bak", () => git(`t-${t.id}-sira`)), dug("Sonucumu paylaş", () => gorselGoster(t, s, dogru), "bos"))];
+}
+async function ekSira(t, c) {
+  const [r, anahtar] = await Promise.all([DEPO.sonuclar(t.id), DEPO.anahtarAl(t.id)]), n = t.soru.length, zor = enZor(t, r, anahtar);
+  return [ust(`t-${t.id}-sonuc`, `${nin(t.ad)} testi`), h("div", { class: "ic" },
+    h("h1", {}, "Sıralama"),
+    h("ol", { class: "sira" }, r.map((s, i) => h("li", {}, h("div", { class: "r" + (s.id === c.sonuc.id ? " ben" : "") }, h("b", {}, String(i + 1)), h("span", {}, s.ad + (s.id === c.sonuc.id ? " (sen)" : "")), h("em", {}, `${s.dogru}/${n}`))))),
+    r.length === 1 && h("p", { class: "gri" }, "Şimdilik tek sen varsın. Diğerleri çözdükçe burada görünür."),
+    zor && h("div", { class: "mesaj" }, h("b", {}, "En çok yanılınan soru: "), zor.q.o),
+    TASLAK && metin("Başka biri gibi yeniden çöz (yalnız denemede)", () => { yeniden(t.id); git("t-" + t.id); })),
+  h("div", { class: "ayak" }, dug("Ben de testimi yapayım", () => { if (!oku("ad", "")) yaz("ad", c.ad); git(""); }))];
+}
+
+/* ---------- Paylaşma görseli ---------- */
+function gorsel(t, s, dogru) {
+  const W = 1080, H = 1350, c = h("canvas", { width: W, height: H }), x = c.getContext("2d"), n = t.soru.length;
+  const bas = p => `700 ${p}px "Barlow Semi Condensed",Bahnschrift,"DIN Alternate",sans-serif`;
+  const sar = (m, p, w) => { for (; ; p -= 4) { x.font = bas(p); const o = []; let l = ""; for (const k of m.split(" ")) { if (l && x.measureText(l + " " + k).width > w) { o.push(l); l = k; } else l = l ? l + " " + k : k; } o.push(l); if ((o.length < 3 && o.every(a => x.measureText(a).width <= w)) || p < 40) return [o, p]; } };
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#cb2a62"; x.fillRect(0, 0, W, 400);
+  x.fillStyle = "#26262e"; for (let y = 0; y < H; y += 48) x.fillRect(W - 28, y, 28, 14);
+  x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
+  const [b, bp] = sar(baslik(t.ad), 104, 900); b.forEach((l, i) => x.fillText(l, 72, 170 + i * bp * 1.05));
+  x.fillStyle = "#26262e"; x.font = bas(64); x.fillText(s.ad, 72, 510);
+  x.fillStyle = "#cb2a62"; x.font = bas(330); const g = x.measureText(String(s.dogru)).width; x.fillText(String(s.dogru), 64, 800);
+  x.fillStyle = "#5f5d6b"; x.font = bas(150); x.fillText("/" + n, 84 + g, 800);
+  x.fillStyle = "#26262e"; const [u, up] = sar(unvan(s.dogru, n), 84, 900); u.forEach((l, i) => x.fillText(l, 72, 920 + i * up * 1.05));
+  for (let j = 0; j < n; j++) {
+    const px = 106 + (j % 10) * 92, py = (n > 10 ? 1066 : 1110) + Math.floor(j / 10) * 92;
+    x.beginPath(); x.arc(px, py, 32, 0, 7); x.lineWidth = 5;
+    if (dogru(j)) { x.fillStyle = "#26262e"; x.fill(); } else { x.strokeStyle = "#cb2a62"; x.stroke(); x.beginPath(); x.moveTo(px - 16, py + 16); x.lineTo(px + 16, py - 16); x.stroke(); }
+  }
+  x.fillStyle = "#5f5d6b"; x.font = bas(52); x.fillText("Sen kaç yaparsın?", 72, 1302);
+  x.fillStyle = "#cb2a62"; x.textAlign = "right"; x.fillText(SITE, W - 80, 1302);
+  return c;
+}
+async function gorselGoster(t, s, dogru) {
+  try { await document.fonts.load('700 40px "Barlow Semi Condensed"'); } catch {}
+  const blob = await new Promise(r => gorsel(t, s, dogru).toBlob(r, "image/png")), u = URL.createObjectURL(blob);
+  const dosya = new File([blob], "sonucum.png", { type: "image/png" });
+  let olur = false; try { olur = !!navigator.canShare?.({ files: [dosya] }); } catch {}
+  const d = pencere(h("div", {}, h("h2", {}, "Sonuç kartın"), h("img", { src: u, alt: `${s.ad}: ${t.soru.length} soruda ${s.dogru} doğru, ${unvan(s.dogru, t.soru.length)}` }),
+    !olur && h("p", { class: "gri kucuk" }, "Görsele basılı tutup kaydedebilir ya da gönderebilirsin."),
+    olur && dug("Paylaş", async () => { try { await navigator.share({ files: [dosya] }); } catch (e) { if (e.name !== "AbortError") tost("Paylaşılamadı. Görsele basılı tutup kaydet."); } }),
+    dug("Kapat", () => d.close(), "bos")));
+  d.addEventListener("close", () => URL.revokeObjectURL(u));
+}
+
+goster(adres());
+}
+</script>
+</body>
+</html>
