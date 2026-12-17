@@ -169,7 +169,7 @@ const kimlik = () => [...crypto.getRandomValues(new Uint8Array(10))].map(x => "a
 
 // Yayındaki veri katmanı: Firestore REST + anonim kimlik. Ekranların gördüğü arayüz depo.js ile aynıdır.
 // testler/{id}: ad, soru (JSON), adet, sahip        herkes tek tek okur, kimse listeleyemez
-//   gizli/anahtar: c (doğru şıklar)                 sahibi ve testi çözmüş olan okur
+//   gizli/anahtar: c (doğru şıklar), d (düzeltildi)  sahibi ve testi çözmüş olan okur, sahibi düzeltir
 //   gizli/yonetim: k (yönetim linkinin gizli kodu)  kimse okuyamaz, yalnız kural karşılaştırır
 //   sonuclar/{uid}: ad, tahmin                      cihaz başına bir kayıt; puan anahtardan hesaplanır, yazılmaz
 //   sahipler/{uid}: k                               yönetim linkini açan cihaz
@@ -229,7 +229,14 @@ const DEPO = {
       return t;
     } catch (e) { if (e.kod === 404) return null; throw e; }
   },
-  async anahtarAl(id) { return listeOku((await al(id + "/gizli/anahtar")).fields.c); },
+  // Dizi döner; üstündeki duzeltildi, cevapların sonradan değiştiğini söyler.
+  async anahtarAl(id) {
+    const f = (await al(id + "/gizli/anahtar")).fields;
+    return Object.assign(listeOku(f.c), { duzeltildi: !!f.d?.booleanValue });
+  },
+  async anahtarDuzelt(id, c) {
+    await isle([{ update: { name: belge(id + "/gizli/anahtar"), fields: { c: listeD(c), d: { booleanValue: true } } }, currentDocument: { exists: true } }]);
+  },
   async sonucYaz(id, ad, tahmin) {
     try { await isle([yeni(`${id}/sonuclar/${(await kimim()).uid}`, { ad: metinD(ad), tahmin: listeD(tahmin) })]); }
     catch (e) { if (!varmis(e)) throw e; } // bu cihaz daha önce çözmüş: ilk sonucu gösterilir
@@ -310,6 +317,7 @@ async function goster(y) {
     if (a === "yap") icerik = ekYap(b, +c);
     else if (a === "t" && b) icerik = await ekTest(b, c, +d);
     else if (a === "benim" && b) icerik = await ekBenim(b);
+    else if (a === "duzelt" && b) icerik = await ekDuzelt(b);
     else if (a === "y" && b && c) icerik = await ekSahiplen(b, c);
     else icerik = ekAna();
   } catch (hata) {
@@ -483,6 +491,34 @@ const enZor = (test, r, anahtar) => {
 const KURUCU = "Bilo";
 const kontenjan = t =>
   h("li", {}, h("div", { class: "r kontenjan" }, h("b", { "aria-hidden": "true" }, "–"), h("span", {}, KURUCU, h("small", {}, "kurucu kontenjanı")), h("em", {}, `${t.soru.length}/${t.soru.length}`)));
+const duzeltNotu = anahtar => anahtar.duzeltildi && h("p", { class: "gri kucuk" }, "Cevaplar sonradan düzeltildi, puanlar buna göre yeniden hesaplandı.");
+// Sahibi yalnız hangi şıkkın doğru olduğunu değiştirir; soru ve şıklar değişmez ki verilmiş cevaplar geçerli kalsın.
+async function ekDuzelt(id) {
+  const sahip = oku("benim", []).some(b => b.id === id), t = await DEPO.testAl(id);
+  if (!t) return ekYok();
+  if (!sahip) { git("t-" + id, true); return null; }
+  const eski = await DEPO.anahtarAl(id), yeniC = [...eski];
+  const kaydet = dug("Kaydet", async () => {
+    kaydet.disabled = true;
+    try { await DEPO.anahtarDuzelt(id, yeniC); git("benim-" + id, true); tost("Kaydedildi. Puanlar yeniden hesaplandı."); }
+    catch (e) { console.error(e); kaydet.disabled = false; tost("Kaydedilemedi, yeniden dene."); }
+  });
+  const say = () => { const k = yeniC.filter((c, i) => c !== eski[i]).length; kaydet.disabled = !k; kaydet.textContent = k ? `${k} değişikliği kaydet` : "Kaydet"; };
+  const satirlar = t.soru.map((q, i) => {
+    const cevap = h("span", {}, q.s[yeniC[i]]);
+    const satir = h("button", { type: "button", class: "satir", onclick: () => {
+      const d = pencere(h("div", {}, h("h2", {}, q.sen), siklar(q.s, yeniC[i], j => {
+        yeniC[i] = j; cevap.textContent = q.s[j]; satir.classList.toggle("sec", j !== eski[i]); say(); setTimeout(() => d.close(), 420);
+      }), dug("Vazgeç", () => d.close(), "bos")));
+    } }, h("span", {}, h("b", {}, q.sen), cevap));
+    return satir;
+  });
+  say();
+  return [ust("benim-" + id, nin(t.ad) + " testi"), h("div", { class: "ic" },
+    h("h1", {}, "Cevaplarını düzelt"),
+    h("p", { class: "gri" }, "Değiştirmek istediğin cevaba dokun. Link aynı kalır, çözenlerin puanı yeniden hesaplanır. Sıralamada cevapların düzeltildiği yazar."),
+    h("div", { class: "liste" }, satirlar)), h("div", { class: "ayak" }, kaydet)];
+}
 async function ekBenim(id) {
   const sahip = oku("benim", []).some(b => b.id === id), t = await DEPO.testAl(id);
   if (!t) return ekYok();
@@ -498,12 +534,12 @@ async function ekBenim(id) {
     TASLAK ? dug("Arkadaş gözünden dene", () => { yeniden(id); git("t-" + id); }) : dug("WhatsApp'ta paylaş", () => { location.href = "https://wa.me/?text=" + encodeURIComponent(mesaj + "\n" + link(id)); }),
     TASLAK ? h("p", { class: "gri kucuk" }, "Deneme sürümünde link başka telefonda açılmaz. WhatsApp düğmesi yayında burada olacak.") : dug("Linki kopyala", () => kopyala(mesaj + "\n" + link(id), "Kopyalandı"), "bos"),
     h("div", {}, h("h2", {}, "Sıralama"), r.length > 0 && h("p", { class: "gri kucuk" }, "Kime dokunursan onun yanıldıkları açılır."),
-      h("ol", { class: "sira" }, kontenjan(t), r.map((s, i) => h("li", {}, h("details", {}, h("summary", { class: "r" }, h("b", {}, String(i + 1)), h("span", {}, s.ad), h("em", {}, `${s.dogru}/${n}`)), h("div", {}, yanlislar(t, s, anahtar, true))))))),
+      h("ol", { class: "sira" }, kontenjan(t), r.map((s, i) => h("li", {}, h("details", {}, h("summary", { class: "r" }, h("b", {}, String(i + 1)), h("span", {}, s.ad), h("em", {}, `${s.dogru}/${n}`)), h("div", {}, yanlislar(t, s, anahtar, true)))))), duzeltNotu(anahtar)),
     zor && h("div", { class: "mesaj" }, h("b", {}, "Seni en az bildikleri yer: "), `${zor.q.o} ${zor.m} kişi yanıldı.`),
     !TASLAK && oku("gizli", {})[id] && h("div", { class: "not" }, h("h2", {}, "Yönetim linkin"),
       h("p", { class: "gri kucuk" }, "Telefon değişirse ya da tarayıcın temizlenirse sonuçlarına bununla dönersin. Kendine gönder, gruba atma."),
       metin("Yönetim linkini kopyala", () => kopyala(location.href.split("#")[0] + `#y-${id}-${oku("gizli", {})[id]}`, "Kopyalandı. Kendine gönder."))),
-    h("div", { class: "not" }, metin("Testi sil", sil)))];
+    h("div", { class: "not araclar" }, metin("Cevaplarımı düzelt", () => git("duzelt-" + id)), metin("Testi sil", sil)))];
 }
 const yanlislar = (t, s, anahtar, sahip) => {
   const y = t.soru.map((q, i) => ({ q, i })).filter(({ i }) => s.tahmin[i] !== anahtar[i]);
@@ -531,7 +567,10 @@ async function ekTest(id, adim, n) {
   if (!TASLAK && !adim && oku("benim", []).some(b => b.id === id)) { git("benim-" + id, true); return null; }
   const hep = oku("cozum", {}), c = hep[id] || { ad: "", tahmin: [] };
   const kaydet = () => { const g = oku("cozum", {}); g[id] = c; yaz("cozum", g); };
-  if (c.sonuc) return adim === "sira" ? ekSira(t, c) : adim === "sonuc" ? ekSonuc(t, c) : (git(`t-${id}-sonuc`, true), null);
+  if (c.sonuc) {
+    try { return adim === "sira" ? await ekSira(t, c) : adim === "sonuc" ? await ekSonuc(t, c) : (git(`t-${id}-sonuc`, true), null); }
+    catch (e) { if (e.kod !== 403) throw e; yeniden(id); git("t-" + id, true); return null; } // sonucu silinmiş: baştan çözebilir
+  }
   if (adim === "soru" && c.ad) return ekTahmin(t, c, Math.min(Math.max(n || 1, 1), t.soru.length) - 1, kaydet);
   if (adim) { git("t-" + id, true); return null; }
   const ad = h("input", { id: "cozen", type: "text", maxlength: 20, autocomplete: "off", enterkeyhint: "go", placeholder: "Adın ya da lakabın", "aria-describedby": "chata" });
@@ -568,12 +607,13 @@ function ekTahmin(t, c, i, kaydet) {
     })), ayak];
 }
 async function ekSonuc(t, c) {
-  const anahtar = await DEPO.anahtarAl(t.id), s = c.sonuc, n = t.soru.length, dogru = j => s.tahmin[j] === anahtar[j];
+  const anahtar = await DEPO.anahtarAl(t.id), n = t.soru.length, dogru = j => c.sonuc.tahmin[j] === anahtar[j];
+  const s = { ...c.sonuc, dogru: anahtar.filter((_, j) => dogru(j)).length }; // cevaplar düzeltilmiş olabilir, puan güncel anahtardan
   return [ust("", `${nin(t.ad)} testi`, true), h("div", { class: "ic" },
     h("div", { class: "puan", "aria-label": `${n} soruda ${s.dogru} doğru` }, String(s.dogru), h("small", {}, "/" + n)),
     h("h1", {}, unvan(s.dogru, n)),
     h("div", { class: "ilerle", "aria-hidden": "true" }, t.soru.map((_, j) => h("i", { class: dogru(j) ? "d" : "y" }))),
-    s.dogru < n ? h("div", {}, h("h2", {}, "Yanıldıkların"), h("p", { class: "gri kucuk" }, `Üstü çizili olan senin cevabın, altındaki ${nin(t.ad)} cevabı.`), yanlislar(t, s, anahtar)) : h("p", {}, "Hiç yanılmadın.")),
+    s.dogru < n ? h("div", {}, h("h2", {}, "Yanıldıkların"), h("p", { class: "gri kucuk" }, `Üstü çizili olan senin cevabın, altındaki ${nin(t.ad)} cevabı.`), yanlislar(t, s, anahtar)) : h("p", {}, "Hiç yanılmadın."), duzeltNotu(anahtar)),
   h("div", { class: "ayak" }, dug("Sıralamaya bak", () => git(`t-${t.id}-sira`)), dug("Sonucumu paylaş", () => gorselGoster(t, s, dogru), "bos"))];
 }
 async function ekSira(t, c) {
@@ -581,6 +621,7 @@ async function ekSira(t, c) {
   return [ust(`t-${t.id}-sonuc`, `${nin(t.ad)} testi`), h("div", { class: "ic" },
     h("h1", {}, "Sıralama"),
     h("ol", { class: "sira" }, kontenjan(t), r.map((s, i) => h("li", {}, h("div", { class: "r" + (s.id === c.sonuc.id ? " ben" : "") }, h("b", {}, String(i + 1)), h("span", {}, s.ad + (s.id === c.sonuc.id ? " (sen)" : "")), h("em", {}, `${s.dogru}/${n}`))))),
+    duzeltNotu(anahtar),
     r.length === 1 && h("p", { class: "gri" }, "Şimdilik tek sen varsın. Diğerleri çözdükçe burada görünür."),
     zor && h("div", { class: "mesaj" }, h("b", {}, "En çok yanılınan soru: "), zor.q.o),
     TASLAK && metin("Başka biri gibi yeniden çöz (yalnız denemede)", () => { yeniden(t.id); git("t-" + t.id); })),
