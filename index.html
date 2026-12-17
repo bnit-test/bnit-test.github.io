@@ -108,6 +108,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--kursun)}
 .sira .r>b{font:700 18px var(--bas);color:var(--form)}
 .sira .r>em{font:700 24px var(--bas);font-style:normal;font-variant-numeric:tabular-nums}
 .sira .ben{background:var(--acik);margin:0 -10px;padding:0 10px;border-radius:8px}
+.torpil small{display:block;font-size:14px;color:var(--gri)}.sira .torpil>em{color:var(--gri)}
 .sira summary{cursor:pointer;list-style:none}.sira summary::-webkit-details-marker{display:none}
 .sira details>div{padding:0 0 14px 36px}
 dialog{border:0;border-radius:16px;padding:20px;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;color:var(--kursun);background:#fff}
@@ -477,6 +478,11 @@ const enZor = (test, r, anahtar) => {
   const y = anahtar.map((c, i) => r.filter(s => s.tahmin[i] !== c).length), m = Math.max(...y);
   return m ? { q: test.soru[y.indexOf(m)], m, c: anahtar[y.indexOf(m)] } : null;
 };
+// Şaka satırı: kurucu her sıralamanın tepesinde tam puanla, "kurucu torpili" etiketiyle durur.
+// Yalnız ekrana çizilir; sunucuya yazılmaz, kişi sayısına ve "en çok yanılınan soru"ya karışmaz. Kendi testinde görünmez.
+const KURUCU = "Bilo";
+const torpil = t => t.ad.trim().toLocaleLowerCase("tr") !== KURUCU.toLocaleLowerCase("tr") &&
+  h("li", {}, h("div", { class: "r torpil" }, h("b", { "aria-hidden": "true" }, "–"), h("span", {}, KURUCU, h("small", {}, "kurucu torpili")), h("em", {}, `${t.soru.length}/${t.soru.length}`)));
 async function ekBenim(id) {
   const sahip = oku("benim", []).some(b => b.id === id), t = await DEPO.testAl(id);
   if (!t) return ekYok();
@@ -492,7 +498,7 @@ async function ekBenim(id) {
     TASLAK ? dug("Arkadaş gözünden dene", () => { yeniden(id); git("t-" + id); }) : dug("WhatsApp'ta paylaş", () => { location.href = "https://wa.me/?text=" + encodeURIComponent(mesaj + "\n" + link(id)); }),
     TASLAK ? h("p", { class: "gri kucuk" }, "Deneme sürümünde link başka telefonda açılmaz. WhatsApp düğmesi yayında burada olacak.") : dug("Linki kopyala", () => kopyala(mesaj + "\n" + link(id), "Kopyalandı"), "bos"),
     r.length > 0 && h("div", {}, h("h2", {}, "Sıralama"), h("p", { class: "gri kucuk" }, "Kime dokunursan onun yanıldıkları açılır."),
-      h("ol", { class: "sira" }, r.map((s, i) => h("li", {}, h("details", {}, h("summary", { class: "r" }, h("b", {}, String(i + 1)), h("span", {}, s.ad), h("em", {}, `${s.dogru}/${n}`)), h("div", {}, yanlislar(t, s, anahtar, true))))))),
+      h("ol", { class: "sira" }, torpil(t), r.map((s, i) => h("li", {}, h("details", {}, h("summary", { class: "r" }, h("b", {}, String(i + 1)), h("span", {}, s.ad), h("em", {}, `${s.dogru}/${n}`)), h("div", {}, yanlislar(t, s, anahtar, true))))))),
     zor && h("div", { class: "mesaj" }, h("b", {}, "Seni en az bildikleri yer: "), `${zor.q.o} ${zor.m} kişi yanıldı.`),
     !TASLAK && oku("gizli", {})[id] && h("div", { class: "not" }, h("h2", {}, "Yönetim linkin"),
       h("p", { class: "gri kucuk" }, "Telefon değişirse ya da tarayıcın temizlenirse sonuçlarına bununla dönersin. Kendine gönder, gruba atma."),
@@ -574,7 +580,7 @@ async function ekSira(t, c) {
   const [r, anahtar] = await Promise.all([DEPO.sonuclar(t.id), DEPO.anahtarAl(t.id)]), n = t.soru.length, zor = enZor(t, r, anahtar);
   return [ust(`t-${t.id}-sonuc`, `${nin(t.ad)} testi`), h("div", { class: "ic" },
     h("h1", {}, "Sıralama"),
-    h("ol", { class: "sira" }, r.map((s, i) => h("li", {}, h("div", { class: "r" + (s.id === c.sonuc.id ? " ben" : "") }, h("b", {}, String(i + 1)), h("span", {}, s.ad + (s.id === c.sonuc.id ? " (sen)" : "")), h("em", {}, `${s.dogru}/${n}`))))),
+    h("ol", { class: "sira" }, torpil(t), r.map((s, i) => h("li", {}, h("div", { class: "r" + (s.id === c.sonuc.id ? " ben" : "") }, h("b", {}, String(i + 1)), h("span", {}, s.ad + (s.id === c.sonuc.id ? " (sen)" : "")), h("em", {}, `${s.dogru}/${n}`))))),
     r.length === 1 && h("p", { class: "gri" }, "Şimdilik tek sen varsın. Diğerleri çözdükçe burada görünür."),
     zor && h("div", { class: "mesaj" }, h("b", {}, "En çok yanılınan soru: "), zor.q.o),
     TASLAK && metin("Başka biri gibi yeniden çöz (yalnız denemede)", () => { yeniden(t.id); git("t-" + t.id); })),
